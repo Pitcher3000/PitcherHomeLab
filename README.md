@@ -51,3 +51,10 @@ The [v1.3 update](https://lewis.support/releases/v13-a-lab-thats-easier-to-run) 
 ## Local HTTPS, Open Banking, and household automation update
 
 The [v1.4 update](https://lewis.support/releases/v14-local-https-open-banking-and-household-automation) covers the local-only wildcard HTTPS reverse proxy, native EU Open Banking sync in Actual Budget, the connected Grocy–Mealie–OpenFamily household workflow, closed R2 backup gaps, and the server-wide AI agent operating rulebook. Read the [versioned article](posts/2026-11-25-local-proxy-and-household-automation.md) for the sanitized architecture summary.
+
+## A job aggregator for my wife
+
+The v1.5 update adds a private job aggregator: five job APIs feed an n8n workflow, AI-assisted ranking narrows the review queue, and a FastAPI/SQLite board tracks saved, applied and hidden listings. The initial scan fetched 1,169 listings, scored 64 new candidates and left 44 visible on the board. The workflow is active for Monday mornings and includes an email digest; the first on-demand execution succeeded. The new app is included in the existing backup scope, with backup and restore verification still pending.
+
+
+Read the [versioned article](posts/2026-12-02-a-job-aggregator-for-my-wife.md) for the architecture, initial checks and remaining recovery work.

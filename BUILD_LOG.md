@@ -169,3 +169,16 @@ The [article source](posts/2026-11-13-operating-the-homelab.md), CMS payload, an
 - **Grocy, Mealie & OpenFamily integration:** Sanitized Grocy master data (5 storage locations including freezer flag, local store addresses, 7 aisle product groups, metric/German units + conversions, native price history), created store-sorted shopping lists and dated shopping tasks, and synced 15 recipes + a 31-day meal schedule into both Mealie and OpenFamily.
 - **Restic -> R2 backup gaps closed:** Added online `mariadb-dump --single-transaction --quick` for MariaDB, added the Open WebUI named Docker volume to both `BACKUP_PATHS` and `DB_SCAN_DIRS` (atomic SQLite staging), and added tunnel credentials, host scripts, and agent policy files to the deduplicated backup paths.
 - **AI agent operating rulebook & SSH banner:** Added server-wide `AGENTS.md` / `CLAUDE.md` operating guidelines and a pre-auth SSH greeting banner enforcing KB logging, safe port/subnet allocation, dual dashboard routing, OAuth-by-default with pre-approval for exceptions, and R2 backup coverage.
+
+## 2026-12-02 — v1.5: A job aggregator for my wife
+
+Added a private job aggregator that brings opportunities from five job APIs into one review board. The search focuses on biotech, medtech, bioinformatics and related scientific roles in Germany and remote work.
+
+- **Collection and scoring:** n8n collects listings from Arbeitsagentur Jobsuche, Arbeitnow, Jobicy, Himalayas and AI Dev Jobs. Known listing IDs are checked before AI scoring to avoid repeatedly scoring the same listings. The ranking rubric considers domain, role and skills, language requirements, and location. Scores support manual review; they are not hiring probabilities.
+- **Application workflow:** A FastAPI application with SQLite WAL stores the results and supports Save, Applied and Hide states. A link resolver attempts to find direct employer or applicant-tracking-system links, with careers-page and email fallbacks.
+- **Automation:** The published n8n workflow is active for Mondays at 08:00 Europe/Berlin, with an on-demand scan option and an email digest. The initial on-demand execution completed successfully on 2 December, including the email step; the weekly trigger has not yet been observed running.
+- **Initial result:** The first scan fetched 1,169 listings and scored 64 new candidates. A subsequent health response reported 44 visible listings. These are first-run observations, not guaranteed future yields or independently verified matches.
+- **Access checks:** Fresh read-only checks found the application container healthy, the local health endpoint returning `status: ok`, and unauthenticated external requests to both the root and jobs API returning HTTP 302 login redirects.
+- **Recovery scope:** The app's bind-mounted data sits under the existing Restic-to-R2 backup paths, and its location is included in SQLite staging scans. A completed backup containing this new app and an app-specific restore drill have not been verified.
+
+Public documentation omits private service endpoints, local addresses, filesystem paths, personal names, email addresses, CV contents, credentials and application history.
